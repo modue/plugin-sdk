@@ -15,3 +15,7 @@ updates:
     groups:
       build-tools:
         patterns: ["*"]
+    # A new major version of a build tool is taken by hand, with the template tested against it.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
