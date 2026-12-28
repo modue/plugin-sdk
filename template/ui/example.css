@@ -1,0 +1,6 @@
+/* These styles apply to this widget alone. Names of @keyframes and @font-face are shared: prefix those. */
+.example-widget { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px; background: #111; color: #f9f9f9; }
+.example-label { font-size: 18px; }
+.example-bar { height: 10px; background: #333; border-radius: 5px; overflow: hidden; }
+.example-fill { height: 100%; background: #4caf50; }
+.example-button { align-self: flex-start; padding: 6px 12px; border: 0; border-radius: 6px; background: #333; color: inherit; }

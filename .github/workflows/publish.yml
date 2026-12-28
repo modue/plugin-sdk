@@ -1,0 +1,74 @@
+name: Publish
+
+# Publishes a package of this repository to npm when the version in its package.json is not there yet.
+# No token is stored: npm trusts this workflow of this repository (trusted publishing, set in the package's
+# settings on npmjs.com). The first version of a new package is published by hand, because a package must
+# exist before it can trust a workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [plugin-check, create-plugin]
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Is this version on npm?
+        id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          # stderr is kept apart: a warning from npm must not end up in the JSON
+          if ! answer=$(npm view "$name" versions --json 2>"$RUNNER_TEMP/npm-view.err"); then
+            if printf '%s\n' "$answer" | cat - "$RUNNER_TEMP/npm-view.err" | grep -q E404; then
+              echo "$name is not on npm: its first version is published by hand"
+              exit 0
+            fi
+            printf '%s\n' "$answer"; cat "$RUNNER_TEMP/npm-view.err"
+            exit 1
+          fi
+          found=$(node -e 'console.log([].concat(JSON.parse(process.argv[1])).includes(process.argv[2]) ? "yes" : "no")' "$answer" "$version" || true)
+          case "$found" in
+            yes) echo "$name@$version is on npm already: nothing to publish" ;;
+            no) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Could not read npm's answer: $answer"; exit 1 ;;
+          esac
+
+      - name: Test
+        if: steps.version.outputs.publish
+        run: |
+          if [ -f package-lock.json ]; then npm ci; fi
+          npm test
+
+      - name: Publish
+        if: steps.version.outputs.publish
+        run: npm publish

@@ -1,0 +1,21 @@
+name: Suggest something
+description: An SDK call, a check, an example or a page you are missing.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to build?
+      description: The plugin or the task, not the solution. It tells us what the request must make possible.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?

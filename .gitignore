@@ -1,0 +1,6 @@
+node_modules
+dist
+*.tgz
+modue-contents.json
+# the copy of the template that create-plugin carries while it is packed
+packages/create-plugin/template

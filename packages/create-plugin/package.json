@@ -1,0 +1,34 @@
+{
+  "name": "@modue/create-plugin",
+  "version": "1.0.0",
+  "description": "Starts a modue plugin from the template: npm create @modue/plugin my-plugin",
+  "keywords": ["modue", "plugin", "create"],
+  "type": "module",
+  "bin": {
+    "create-plugin": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "index.mjs",
+    "template"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepack": "node pack-template.mjs",
+    "postpack": "node pack-template.mjs --clean"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "ISC",
+  "homepage": "https://github.com/modue/plugin-sdk#readme",
+  "bugs": "https://github.com/modue/plugin-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/modue/plugin-sdk.git",
+    "directory": "packages/create-plugin"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

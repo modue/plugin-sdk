@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.modue.com/api/v1/plugin-manifest-schema",
+  "title": "modue plugin package.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Optional: https://api.modue.com/api/v1/plugin-manifest-schema, for validation and completion in editors.",
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 214,
+      "pattern": "^(?:@[a-z0-9][a-z0-9._-]*\\/)?[a-z0-9][a-z0-9._-]*$",
+      "description": "npm package name, scoped or not, e.g. \"@modue/weather\", \"@acme/weather\" or \"weather\"; lowercase. The package id in the registry; unique and never reused, also after deletion."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Display name in the marketplace, e.g. \"Weather\"; at most 200 characters."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-beta\\.(0|[1-9]\\d*))?$",
+      "description": "Version: major.minor.patch for a stable release, major.minor.patch-beta.N (e.g. \"1.3.0-beta.1\") for a beta that only beta testers get. Each upload is a new version; the newest active stable one is \"latest\"."
+    },
+    "description": {
+      "description": "Short description shown in marketplace lists: one line, at most 500 characters. README.md is the long description.",
+      "type": "string",
+      "maxLength": 500
+    },
+    "keywords": {
+      "description": "Marketplace tags: free labels for search, e.g. [\"music\", \"productivity\"]; stored lowercase without duplicates, no meaning to the app.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "main": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\\\/]|[A-Za-z]:)(?!(?:.*[\\\\/])?\\.\\.(?:[\\\\/]|$))\\S.*$",
+      "description": "Path of the bundled entry file inside the package, e.g. \"dist/index.js\". CommonJS; it exports the startup function (`export = plugin` / `module.exports = plugin`). The marketplace reads the SDK calls in this file."
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\\\/]|[A-Za-z]:)(?!(?:.*[\\\\/])?\\.\\.(?:[\\\\/]|$))\\S.*$",
+      "description": "Path of the marketplace icon inside the package, e.g. \"assets/icon.png\": PNG, JPEG or WebP, at most 1 MB. List its folder in `files` so `npm pack` includes it."
+    },
+    "author": {
+      "description": "npm author; informational only. The marketplace shows the uploader's display name.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": {}
+        }
+      ]
+    },
+    "os": {
+      "description": "Operating systems the plugin runs on (npm semantics): win32 = Windows, darwin = macOS, linux = Linux; \"!x\" excludes x. Missing or empty = all three. The marketplace offers the plugin only there.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "win32",
+          "darwin",
+          "linux",
+          "!win32",
+          "!darwin",
+          "!linux"
+        ]
+      }
+    },
+    "dependencies": {
+      "description": "Must be empty or absent: plugins are installed from the modue registry only, so everything the plugin needs at runtime is bundled into the package (e.g. with tsup).",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "optionalDependencies": {
+      "description": "Must be empty or absent: plugins are installed from the modue registry only, so everything the plugin needs at runtime is bundled into the package (e.g. with tsup).",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "peerDependencies": {
+      "description": "Must be empty or absent: plugins are installed from the modue registry only, so everything the plugin needs at runtime is bundled into the package (e.g. with tsup).",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "devDependencies": {
+      "description": "Build tools (tsup, typescript, @modue/plugin-types, ...); never installed for users.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "files": {
+      "description": "What `npm pack` includes. List the build output, the images and CHANGELOG.md, e.g. [\"dist\", \"assets\", \"CHANGELOG.md\"]; npm always adds package.json and README.md.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "devMode": {
+      "description": "Must be absent (or false) in published packages: the app treats devMode plugins as development builds.",
+      "type": "boolean",
+      "const": false
+    },
+    "modue": {
+      "description": "modue-specific settings and the listing images.",
+      "type": "object",
+      "properties": {
+        "sdk": {
+          "description": "Plugin SDK version the plugin is written for, e.g. \"2.0\".",
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "mainImage": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![\\\\/]|[A-Za-z]:)(?!(?:.*[\\\\/])?\\.\\.(?:[\\\\/]|$))\\S.*$",
+          "description": "Path of the main image inside the package, e.g. \"assets/header.png\": the header of the plugin details; PNG, JPEG or WebP, at most 5 MB."
+        },
+        "screenshots": {
+          "description": "Screenshots shown in the plugin details, in this order; each PNG, JPEG or WebP, at most 5 MB.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\\\/]|[A-Za-z]:)(?!(?:.*[\\\\/])?\\.\\.(?:[\\\\/]|$))\\S.*$",
+            "description": "Path of a screenshot inside the package; PNG, JPEG or WebP, at most 5 MB."
+          }
+        },
+        "permissions": {
+          "description": "What the plugin needs beyond driving its controls: systemControl (volume, mute, microphone, keystrokes, opening and focusing apps, media keys, virtual desktops, screenshots), systemActionExecution (running system commands), network, filesystem, childProcess, notifications (reading the notifications of other apps). Missing or empty = none.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "systemControl",
+              "systemActionExecution",
+              "network",
+              "filesystem",
+              "childProcess",
+              "notifications"
+            ]
+          }
+        }
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "name",
+    "displayName",
+    "version",
+    "main",
+    "icon"
+  ],
+  "additionalProperties": {},
+  "description": "package.json of a modue plugin, packed with `npm pack` and uploaded in the developer portal. It carries the whole marketplace listing."
+}

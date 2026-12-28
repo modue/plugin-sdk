@@ -1,0 +1,14 @@
+{
+  "name": "@modue/plugin-check",
+  "version": "1.2.0",
+  "description": "Checks a plugin for the modue desktop app against the marketplace's rules before you upload it.",
+  "type": "module",
+  "bin": { "plugin-check": "cli.mjs" },
+  "files": ["cli.mjs", "record.mjs"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/modue/plugin-sdk.git", "directory": "packages/plugin-check" },
+  "publishConfig": { "access": "public" },
+  "license": "ISC",
+  "dependencies": { "ajv": "^8.17.1" }
+}

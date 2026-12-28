@@ -1,0 +1,54 @@
+name: Report a problem
+description: Something in the SDK, the tools or the documentation does not work as described.
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - An SDK call, in the modue app
+        - plugin-check
+        - create-plugin or the template
+        - An example
+        - The documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The smallest piece of code or the exact command that shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. npm create @modue/plugin my-plugin
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: modue desktop app version
+      description: Shown in the app's settings.
+      placeholder: 1.0.1
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, macOS 15.2, Fedora 43
+  - type: input
+    id: node
+    attributes:
+      label: Node.js and package versions
+      placeholder: Node 22.12, @modue/plugin-check 1.2.0, @modue/plugin-types 2.2.2
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The output of the command, or the plugin's log file (docs/using-plugins.md says where it is). Remove tokens and anything private first.
+      render: text

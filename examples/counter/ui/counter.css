@@ -1,0 +1,4 @@
+/* These styles apply to this widget alone. Names of @keyframes and @font-face are shared: prefix those. */
+.example-counter { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: #111; color: #f9f9f9; font-family: Inter, sans-serif; }
+.example-counter-value { font-size: 44px; font-weight: bold; line-height: 1; }
+.example-counter-hint { font-size: 11px; color: #999; }

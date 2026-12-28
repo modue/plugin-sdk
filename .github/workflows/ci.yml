@@ -1,0 +1,113 @@
+name: CI
+
+# What the documentation promises, run on every change: the links of the documentation, the tests of the tools,
+# the template and the examples built, checked and packed as an author would, and the quick start of the README.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/check-docs.mjs
+
+  tools:
+    name: Tools (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: plugin-check tests
+        working-directory: packages/plugin-check
+        run: |
+          npm ci
+          npm test
+
+      - name: create-plugin tests
+        working-directory: packages/create-plugin
+        run: npm test
+
+  plugins:
+    name: Build ${{ matrix.plugin }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [template, examples/counter, examples/http-status]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install this repository's checker
+        working-directory: packages/plugin-check
+        run: npm ci
+
+      # With the checker of this commit in place of the published one
+      - name: Build, check and pack
+        working-directory: ${{ matrix.plugin }}
+        run: |
+          npm install --no-audit --no-fund --no-save "$GITHUB_WORKSPACE/packages/plugin-check"
+          npm run package
+
+  quick-start:
+    name: Quick start
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install this repository's checker
+        working-directory: packages/plugin-check
+        run: npm ci
+
+      - name: Pack create-plugin as npm publishes it
+        working-directory: packages/create-plugin
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Create a plugin with the packed command and build it
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm exec --yes --package ./modue-create-plugin-*.tgz -- create-plugin my-plugin
+          cd my-plugin
+          test -f .gitignore
+          npm install --no-audit --no-fund --no-save "$GITHUB_WORKSPACE/packages/plugin-check"
+          npm run package
+          test -f my-plugin-0.1.0.tgz
