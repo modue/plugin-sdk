@@ -226,8 +226,8 @@ Called on `instance`. A command marked "enable with" does nothing until the widg
 
 | Call | Parameters | Description | Systems |
 |---|---|---|---|
-| `sendHIDCodes(keyCodes, applicationId?)` | `keyCodes: number[]` (USB HID key codes) | The modue types the keys as a USB keyboard. | All systems |
-| `sendHIDMouse(buttons?, xAxis?, yAxis?, wheel?, horizontalWheel?)` | all `number` | The modue moves, clicks or scrolls as a USB mouse. | All systems |
+| `sendHIDCodes(keyCodes, applicationId?)` | `keyCodes: number[]` (USB HID key codes) | The modue types the keys as a USB keyboard. Since modue 1.0.3 needs `systemControl`; a report that presses nothing (a release) always goes through. | All systems |
+| `sendHIDMouse(buttons?, xAxis?, yAxis?, wheel?, horizontalWheel?)` | all `number` | The modue moves, clicks or scrolls as a USB mouse. Since modue 1.0.3 needs `systemControl`. | All systems |
 | `openUrl(url)` | `url: string` | Opens the link in the default browser or mail client. Only `http:`, `https:` and `mailto:`. Needs `systemControl`. | All systems |
 | `switchToNextPreset()` | | Switches to the next preset, after the last one to the first. Resolves with an [action result](#action-results). | All systems |
 | `switchToPreviousPreset()` | | Switches to the previous preset, before the first one to the last. Resolves with an [action result](#action-results). | All systems |
@@ -235,7 +235,7 @@ Called on `instance`. A command marked "enable with" does nothing until the widg
 
 ### Done by the operating system
 
-All of these need the `systemControl` permission, except the three `system.…` calls at the end of the table.
+All of these need the `systemControl` permission, except `system.nowPlaying.triggerMessage()` and `system.triggerVolume()`, which only ask for a value to be sent again. `system.nowPlaying.sendAction` needs it since modue 1.0.3.
 
 | Call | Parameters | Description | Enable with | Systems |
 |---|---|---|---|---|
@@ -284,9 +284,9 @@ A player that does not offer an action (a browser tab has no shuffle) ignores it
 
 ## Windows-only group
 
-Opt-ins are set with `useWindowsSDK((windows) => windows.use…())` when the widget is registered. Commands are on `instance.windows`, which is `undefined` on other systems, so call them as `instance.windows?.…`. No plugin permission guards the commands of this group ([Permissions](permissions.md#what-needs-no-permission)).
+Opt-ins are set with `useWindowsSDK((windows) => windows.use…())` when the widget is registered. Commands are on `instance.windows`, which is `undefined` on other systems, so call them as `instance.windows?.…`. Since modue 1.0.3 the commands of this group need `systemControl`, except `triggerAppVolume` ([Permissions](permissions.md#what-needs-no-permission)).
 
-`@modue/plugin-types` 2.2 declares only some of the opt-in calls of the three system groups. For one TypeScript does not know, cast the group: `useWindowsSDK((windows) => (windows as any).useZoom())`.
+`@modue/plugin-types` declares every opt-in call of the three system groups since 2.2.3. With an older version, update it, or cast the group for a call TypeScript does not know: `useWindowsSDK((windows) => (windows as any).useZoom())`.
 
 | Command | Parameters | Description | Enable with |
 |---|---|---|---|
@@ -312,7 +312,7 @@ Opt-ins are set with `useWindowsSDK((windows) => windows.use…())` when the wid
 
 ## macOS-only group
 
-Opt-ins are set with `useMacOsSDK((macos) => macos.use…())`. Commands are on `instance.macos`, `undefined` on other systems. No plugin permission guards them. The note on TypeScript in the [Windows-only group](#windows-only-group) applies here too.
+Opt-ins are set with `useMacOsSDK((macos) => macos.use…())`. Commands are on `instance.macos`, `undefined` on other systems. Since modue 1.0.3 they need `systemControl`, except `disableAudioTap`. The note on TypeScript in the [Windows-only group](#windows-only-group) applies here too.
 
 | Command | Parameters | Description | Enable with |
 |---|---|---|---|
@@ -336,7 +336,7 @@ Opt-ins are set with `useMacOsSDK((macos) => macos.use…())`. Commands are on `
 
 ## Linux-only group
 
-Opt-ins are set with `useLinuxSDK((linux) => linux.use…())`. Commands are on `instance.linux`, `undefined` on other systems. No plugin permission guards them. The note on TypeScript in the [Windows-only group](#windows-only-group) applies here too.
+Opt-ins are set with `useLinuxSDK((linux) => linux.use…())`. Commands are on `instance.linux`, `undefined` on other systems. Since modue 1.0.3 they need `systemControl`. The note on TypeScript in the [Windows-only group](#windows-only-group) applies here too.
 
 | Command | Parameters | Description | Enable with |
 |---|---|---|---|

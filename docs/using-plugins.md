@@ -34,7 +34,7 @@ plugin may be allowed:
 
 | Switch | What it allows | At first |
 |---|---|---|
-| System control | Change the system volume and mute, mute the microphone, press keystrokes, open and focus apps, control the media player, switch virtual desktops, take screenshots, open links. | On |
+| System control | Act on your system: change the volume and mute, also of single apps; choose the audio device; press keystrokes and type through your modules; open and focus apps; control the media player; switch windows, tabs and virtual desktops; scroll and zoom; set the screen brightness; take screenshots; open links and folders. | On |
 | System action execution | Run system commands on this computer. Since modue 1.0.3 a plugin also needs **Programs** for this. | On |
 | Microphone | Hear the selected microphone, for example to show its input level. | Off |
 | Notifications from other apps | Read the notifications other apps show, including message text and sign-in codes. | Off |
@@ -46,12 +46,14 @@ The last two appear only for a plugin that asks for them, since modue 1.0.3. In 
 **System action execution** alone decides whether a plugin can run commands, and it is on at first: turn it
 off for a plugin that has no reason to run commands.
 
-Some things have no switch. Every plugin can make network requests, read the state of your system that the
-app offers to plugins (such as the volume, the apps that are running and the track that is playing), type
-keys and move the pointer through your modules, and change some settings of the system, such as the volume of
-one app, the default audio device or the screen brightness. The list is in
-[Permissions](permissions.md#what-needs-no-permission). A switch turns off what its row names, so the question
-that matters most is whether you trust the plugin's source.
+Some things have no switch. Every plugin can make network requests and read the state of your system that the
+app offers to plugins, such as the volume, the apps that are running and the track that is playing. The list
+is in [Permissions](permissions.md#what-needs-no-permission).
+
+In modue 1.0.2 and older **System control** guards less than the table says: with the switch off a plugin can
+still type keys through your modules, control the media player, and change the volume of single apps, the
+default audio device and the screen brightness. Update the app, or do not install a plugin you would not
+trust with that.
 
 ### The question about files and programs
 

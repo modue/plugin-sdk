@@ -20,7 +20,7 @@ Three things decide what a plugin can do.
 
 | Permission | Name in `modue.permissions` | In the app | At first | What it guards |
 |---|---|---|---|---|
-| System control | `systemControl` | A switch | **On** | `setSystemVolume`, `setSystemOutputMute`, `muteMicrophone`, `unmuteMicrophone`, `setControlSystemMediaPlayer`, `openApp`, `focusApp`, `pressKeystrokes`, `setSwitchVirtualDesktop`, `takeScreenshot` and `openUrl` ([System commands](api-reference.md#system-commands)). |
+| System control | `systemControl` | A switch | **On** | Every call that acts on the system: the [system commands](api-reference.md#system-commands) (volume and mute, keystrokes, opening and focusing apps, media players, virtual desktops, screenshots, `openUrl`), typing and pointing through the hardware (`sendHIDCodes`, `sendHIDMouse`), and the commands of the three system groups. In modue 1.0.2 and older it guards fewer calls: see [What needs no permission](#what-needs-no-permission). |
 | System action execution | `systemActionExecution` | A switch | **On** | `executeCommand` and `executeCommandWithResponse`, see [Commands](#commands). |
 | Notifications from other apps | `notifications` | A switch | **Off** | `useSystemNotifications()`: the notifications other apps show, with their text. |
 | Microphone | none | A switch | **Off** | `useMicrophoneCapture()`: the sound of a microphone. |
@@ -43,17 +43,22 @@ Through the SDK, every plugin can do the following, whatever its switches say:
   and mute, audio devices, the sound level of apps and of the default microphone, the apps installed and
   running, the app in front, the track that is playing, the use of processor, memory, disks and network, and
   the user's presets;
-- type keys and move the pointer as the modue hardware does (`sendHIDCodes`, `sendHIDMouse`), and switch
-  presets;
+- switch presets, and ask for a value it already receives to be sent again (the `trigger…` calls).
+
+**In modue 1.0.2 and older** the **System control** switch does not guard everything that acts on the system.
+There a plugin can also, whatever its switches say:
+
+- type keys and move the pointer as the modue hardware does (`sendHIDCodes`, `sendHIDMouse`);
 - control the media player through `system.nowPlaying.sendAction`;
-- everything in the three system groups ([Windows](api-reference.md#windows-only-group),
+- use everything in the three system groups ([Windows](api-reference.md#windows-only-group),
   [macOS](api-reference.md#macos-only-group), [Linux](api-reference.md#linux-only-group)): the volume and
   mute of single apps, the default input and output device, the app switcher and browser tabs, scrolling,
   zoom, opening a folder in the file manager, screen brightness, and on macOS listening to the sound level of
   one app.
 
-The **System control** switch therefore turns off the calls its row names, not every way a plugin can act on
-the system. A plugin that must not act on your computer at all should not be installed.
+Since modue 1.0.3 all of these need **System control**. Two exceptions, so that turning the switch off leaves
+nothing behind: a HID report that presses nothing (it releases the keys) always goes through, and so does
+`disableAudioTap`.
 
 What no plugin can do, with any permission: load native addons (`.node`), open raw sockets (`net`, `dgram`)
 or start threads ([Plugin environment](plugin-environment.md#what-the-sandbox-offers)).
@@ -103,7 +108,7 @@ Declare every permission that applies, and nothing else.
 
 | Declare | When the plugin |
 |---|---|
-| `systemControl` | changes the system volume or output mute, mutes or unmutes the microphone, presses keystrokes, opens or focuses apps, sends media player commands, switches virtual desktops, takes screenshots or opens links |
+| `systemControl` | changes the system volume or output mute, mutes or unmutes the microphone, presses keystrokes, opens or focuses apps, sends media player commands, switches virtual desktops, takes screenshots or opens links; types or points through the hardware (`sendHIDCodes`, `sendHIDMouse`); calls a command of a system group |
 | `systemActionExecution` and `childProcess` | runs commands with `executeCommand` or `executeCommandWithResponse` |
 | `network` | makes network requests (HTTP, WebSocket) |
 | `filesystem` | reads or writes files with `fs` |

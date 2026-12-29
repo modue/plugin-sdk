@@ -42,6 +42,11 @@ What changed for plugins and their authors, newest first.
   ([Permissions](permissions.md#commands)). In 1.0.2 and older the switch alone decides, and it is on at
   first, so there a plugin's commands run whatever it declares. A plugin that runs commands must add
   `childProcess` to `modue.permissions` and publish a new version, or its commands stop in 1.0.3.
+- **Changed: System control guards every call that acts on the system.** `sendHIDCodes`, `sendHIDMouse`,
+  `system.nowPlaying.sendAction` and the commands of the Windows, macOS and Linux groups are carried out only
+  while the plugin's **System control** switch is on, as the other system commands always were
+  ([Permissions](permissions.md#what-needs-no-permission)). The switch is on at first, so a plugin changes
+  nothing; declare `systemControl` if it uses one of these calls.
 - **Changed: `devMode` gives no access.** In older versions a plugin with `"devMode": true` in the app's own
   plugins folder could require the Node modules without a permission. It now has the access of any installed
   plugin.
