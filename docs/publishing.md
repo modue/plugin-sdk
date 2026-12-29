@@ -8,13 +8,23 @@ Before you upload, run [`plugin-check`](../packages/plugin-check) in the plugin'
 
 1. You develop the plugin in your own repository, starting from the [template](../template) ([Getting started](getting-started.md)).
 2. You build it into one bundled file and pack it with `npm pack`. The result is a `.tgz` file.
-3. In the **developer portal**, <https://admin.modue.com/developer>, signed in with an email code, you upload the `.tgz`. That is the only input: the marketplace listing (name, descriptions, tags, icon and images) is part of the package ([The manifest](manifest.md), [The listing](#the-listing)).
+3. In the **developer portal**, <https://admin.modue.com/developer>, signed in with an email code, you upload the `.tgz`. Your account needs the developer role for this ([Getting a developer account](#getting-a-developer-account)). That is the only input: the marketplace listing (name, descriptions, tags, icon and images) is part of the package ([The manifest](manifest.md), [The listing](#the-listing)).
 4. modue **reviews every version** and accepts or rejects it. A rejection comes with a reason, shown in the portal.
 5. Once accepted, the version is published: the desktop app lists the plugin in its Store and installs it from the modue registry.
 
 The uploaded `.tgz` is published exactly as uploaded. Nothing is rebuilt or repacked, and what the reviewer saw is what users run. The package is the single source of the listing: nobody edits a name or a description in a form, and the next accepted version replaces the whole listing.
 
-Your account needs the **developer** role and a **display name**. To get the role, write to `contact@modue.com` from the email address of your modue account, with a line about what you are building; you do not need it to build a plugin and use it yourself ([Getting started](getting-started.md)). The display name is set at the top of the developer portal and is shown as the plugin's author; your email is never shown.
+## Getting a developer account
+
+Uploading to the marketplace needs the **developer** role on your modue account. You do not need it to build a
+plugin and use it yourself ([Getting started](getting-started.md)).
+
+1. Write to `contact@modue.com` from the email address of your modue account, with a line about what you are
+   building.
+2. modue grants the role by hand and answers by email.
+3. Sign in at <https://admin.modue.com/developer> with that address and set your **display name** at the top
+   of the page. It is shown as the plugin's author; your email is never shown. An upload without a display
+   name is refused.
 
 ## What the package contains
 

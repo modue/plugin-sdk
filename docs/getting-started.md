@@ -94,4 +94,5 @@ network request.
 
 ## 7. Publish it
 
-When the plugin is ready for other people, see [Publishing](publishing.md).
+When the plugin is ready for other people, see [Publishing](publishing.md); it starts with
+[getting a developer account](publishing.md#getting-a-developer-account).

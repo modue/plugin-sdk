@@ -79,7 +79,10 @@ else sees it. [Getting started](docs/getting-started.md) explains each step.
 
 A plugin for other people goes through the marketplace: you upload the package in the developer portal, modue
 reviews every version, and an accepted version appears in the app's Store exactly as you uploaded it.
-[Publishing](docs/publishing.md) has the rules and the way to get a developer account.
+[Publishing](docs/publishing.md) has the rules.
+
+Uploading needs the developer role on your modue account: write to `contact@modue.com` from the account's email
+address ([Getting a developer account](docs/publishing.md#getting-a-developer-account)).
 
 ## Questions and problems
 
